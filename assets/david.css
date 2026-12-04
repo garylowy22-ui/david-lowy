@@ -254,3 +254,4 @@ footer.pied{background:var(--nuit);border-top:0;color:var(--soft-l);padding:56px
 @media (max-width:860px){.soc-haut{gap:0}.soc-haut a{width:40px;height:44px}}
 @media (max-width:400px){.logo span{font-size:20px}.logo-img{height:40px}header.top nav{gap:6px 8px}}
 .wa{background:#1DA851}.wa:hover{background:#168F45}
+.prix-note{margin:26px 0 0;font-size:18px;color:var(--soft-l);max-width:60ch}.prix-note strong{color:var(--ink-l)}
