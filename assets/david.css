@@ -239,3 +239,18 @@ footer.pied{background:var(--nuit);border-top:0;color:var(--soft-l);padding:56px
  .cadre,.kav::after,.kav-plus::before,.kav-plus::after{transition:none}
  .lueur{display:none}
 }
+
+/* V15.1 — retours de Gg (04/12) : logos officiels des réseaux, icônes aussi en haut, bouton WhatsApp vert */
+.soc{flex:none;display:block}
+.reseaux a{background:rgba(251,245,238,.06)}
+.pied .reseaux a{background:rgba(251,245,238,.08)}
+.soc-haut{display:flex;align-items:center;gap:2px}
+.soc-haut a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;transition:background .25s,transform .25s}
+.soc-haut a:hover{background:rgba(251,245,238,.08);transform:translateY(-1px)}
+/* vert WhatsApp, texte blanc (19 px gras = grand texte : contraste 3,1:1, niveau AA) */
+.btn-wa{background:#1DA851;border-color:#1DA851;color:#fff;font-size:19px}
+.btn-wa:hover{background:#168F45;border-color:#168F45;color:#fff}
+.btn-wa svg{color:#fff}
+@media (max-width:860px){.soc-haut{gap:0}.soc-haut a{width:40px;height:44px}}
+@media (max-width:400px){.logo span{font-size:20px}.logo-img{height:40px}header.top nav{gap:6px 8px}}
+.wa{background:#1DA851}.wa:hover{background:#168F45}
