@@ -1,0 +1,241 @@
+/* David Lowy — V15 « L'aube sur le talit » (piste A, choisie par Gg le 04/12).
+   Récit : la page passe de la nuit (haut) au lever du jour (bas), section par section, sans couture.
+   Un geste fort : un ruban de talit qui se dessine au défilement. Lettres א ב ג en contour qui se remplissent d'or.
+   Une seule famille de texte (Frank Ruhl Libre) + l'écriture de Rashi en signature. Une seule couleur d'action : la chair dorée. */
+:root{
+ --nuit:#1E1530;--nuit2:#2B1F40;--crep:#3B2C54;--tefila:#4A3866;--raisin:#5C4877;--mauve:#6E587E;
+ --rose:#C9A3B8;--aube:#F2DDD6;--jour:#F8EFE8;
+ --chair:#F2C98A;--chair-d:#E8B46A;--tkh:#B8C6F0;
+ --ink-l:#FBF5EE;--soft-l:#EFE6F3;--line-l:rgba(251,245,238,.2);
+ --ink-d:#2A1F35;--soft-d:#4E4160;--line-d:rgba(42,31,53,.16);
+ --r:22px;--ease:cubic-bezier(.2,.7,.2,1);
+ --serif:"Frank Ruhl Libre","Noto Serif Hebrew",Georgia,serif;--rashi:"Noto Rashi Hebrew","Frank Ruhl Libre",serif;
+}
+html{background:var(--nuit)}
+body{background:var(--nuit)!important;color:var(--ink-l);font-family:var(--serif);font-size:19px;line-height:1.7}
+h1,h2,h3,.logo,.kav-title,.faq summary{font-family:var(--serif);color:inherit}
+h2{font-weight:700;font-size:clamp(34px,4.6vw,56px);line-height:1.1;letter-spacing:-.02em;margin:0 0 .4em}
+h3{font-weight:700;color:inherit}
+p,li{color:inherit}
+strong{color:inherit;font-weight:700}
+a{color:inherit}
+.lead{font-size:clamp(20px,2vw,23px);color:inherit;opacity:.92;max-width:52ch}
+.wrap{max-width:1180px;padding:clamp(64px,8vw,112px) 24px;position:relative;z-index:1}
+:focus-visible{outline:3px solid var(--chair);outline-offset:3px}
+
+/* sections : chaque fond prend la couleur où le précédent s'arrête */
+.s-nuit{background:linear-gradient(180deg,var(--nuit) 0%,var(--nuit2) 100%)}
+.s-crep{background:linear-gradient(180deg,var(--nuit2),var(--crep))}
+.s-tefila{background:linear-gradient(180deg,var(--crep),var(--tefila))}
+.s-raisin{background:linear-gradient(180deg,var(--tefila),var(--raisin))}
+.s-mauve{background:linear-gradient(180deg,var(--raisin),var(--mauve))}
+.aube{position:relative;height:clamp(220px,30vw,360px);overflow:hidden;
+ background:linear-gradient(180deg,var(--mauve) 0%,#9A7A98 38%,var(--rose) 62%,#E7C6C4 82%,var(--aube) 100%)}
+.s-jour{background:linear-gradient(180deg,var(--aube),var(--jour));color:var(--ink-d)}
+#inscription.s-jour{background:var(--jour)}
+.s-jour .lead{color:var(--soft-d);opacity:1}
+
+/* le soleil qui se lève (le seul moment orchestré du bas de page) */
+.soleil{position:absolute;left:50%;bottom:-38%;width:clamp(260px,40vw,560px);aspect-ratio:1;margin-left:calc(clamp(260px,40vw,560px)/-2);border-radius:50%;
+ background:radial-gradient(circle,#FFE9C2 0%,rgba(242,201,138,.85) 32%,rgba(242,201,138,.25) 58%,rgba(242,201,138,0) 72%)}
+@supports (animation-timeline:view()){.soleil{animation:lever linear both;animation-timeline:view();animation-range:entry 0% exit 30%}}
+@keyframes lever{from{transform:translateY(45%) scale(.85);opacity:.4}to{transform:translateY(-8%) scale(1);opacity:1}}
+
+/* en-tête : nuit translucide */
+header.top{background:rgba(30,21,48,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-l)}
+header.top nav{max-width:1180px;padding:8px 24px}
+.logo{color:var(--ink-l);font-size:25px;font-weight:700;gap:10px}
+.logo-img{height:48px;width:auto}
+.nav-links a{color:var(--soft-l);font-size:17px}
+.nav-links a:hover{color:var(--ink-l);border-bottom-color:var(--chair)}
+.burger{background:transparent;border-color:var(--line-l)}.bars,.bars::before,.bars::after{background:var(--ink-l)}
+@media (max-width:860px){
+ .drawer{background:var(--nuit2);border-color:var(--line-l)}
+ .drawer a:not(.btn){color:var(--ink-l);border-bottom-color:var(--line-l)}
+ .drawer-close{color:var(--ink-l)}
+}
+
+/* boutons : une seule couleur d'action, la chair dorée */
+.btn{background:var(--chair);border-color:var(--chair);color:var(--ink-d);font-family:var(--serif);font-weight:700;font-size:18px;border-radius:999px;padding:12px 30px;min-height:52px}
+.btn:hover{background:var(--chair-d);border-color:var(--chair-d);color:var(--ink-d);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink-l);border-color:rgba(251,245,238,.55)}
+.btn.ghost:hover{background:rgba(251,245,238,.08);color:var(--ink-l);border-color:var(--ink-l)}
+.s-jour .btn.ghost{color:var(--ink-d);border-color:var(--raisin)}
+.s-jour .btn.ghost:hover{background:rgba(92,72,119,.08);color:var(--ink-d)}
+.nav-cta{min-height:44px;padding:6px 18px;font-size:16px;background:transparent;color:var(--ink-l);border-color:var(--chair)}
+.nav-cta:hover{background:var(--chair);color:var(--ink-d)}
+.nav-cta svg{flex:none}
+
+/* barre de lecture */
+.progres{position:fixed;inset-inline:0;top:0;height:3px;z-index:35;background:var(--chair);transform-origin:right center;transform:scaleX(0);display:none}
+@supports (animation-timeline:scroll()){.progres{display:block;animation:avance linear both;animation-timeline:scroll(root)}}
+@keyframes avance{to{transform:scaleX(1)}}
+
+/* lueur qui suit le curseur (ordinateur seulement) */
+.cadre-lueur{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.lueur{display:none;position:absolute;left:0;top:0;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(242,201,138,.11),rgba(242,201,138,0) 65%);opacity:0;transition:opacity .6s}
+.lueur.on{opacity:1}
+@media (pointer:fine) and (prefers-reduced-motion:no-preference){.lueur{display:block}}
+
+/* le ruban de talit : posé par site.js sur toute la hauteur de la page, il se dessine au défilement */
+main{position:relative}
+.ruban{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+.r-lin{stroke:rgba(251,245,238,.07);stroke-width:58}
+.r-or{stroke:var(--chair);stroke-width:2;opacity:.55}
+.r-tkh{stroke:var(--tkh);stroke-width:5;opacity:.32}
+
+/* cadres photo : une ligne chair décalée, la photo se dévoile de bas en haut comme un talit qu'on relève */
+.cadre{position:relative;margin:0;border:0;background:none;overflow:visible;border-radius:var(--r);transition:transform .5s var(--ease)}
+.cadre::before{content:"";position:absolute;inset:16px -16px -16px 16px;border:1.5px solid var(--chair);border-radius:calc(var(--r) + 6px);opacity:.8;pointer-events:none}
+.cadre img{position:relative;display:block;width:100%;border-radius:var(--r);filter:saturate(.82) contrast(1.03)}
+.cadre::after{content:"";position:absolute;inset:0;border-radius:var(--r);background:linear-gradient(180deg,rgba(92,72,119,.28),rgba(242,201,138,.10));mix-blend-mode:soft-light;pointer-events:none}
+@supports (animation-timeline:view()){.cadre img{animation:devoile linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}
+@keyframes devoile{from{clip-path:inset(100% 0 0 0 round var(--r))}to{clip-path:inset(0 0 0 0 round var(--r))}}
+
+/* ── hero ── */
+.hero{display:block;min-height:0;padding:0;overflow:hidden;position:relative}
+.hero::before{content:"";position:absolute;inset:auto -10% -40% 30%;height:90%;background:radial-gradient(ellipse at center,rgba(242,201,138,.16),rgba(242,201,138,0) 65%);pointer-events:none}
+.hero-in{position:relative;z-index:1;max-width:1180px;margin:auto;padding:clamp(40px,7vw,96px) 24px clamp(72px,9vw,120px);
+ display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(40px,6vw,88px);align-items:center;min-height:min(calc(100svh - 64px),880px)}
+.rosh{font-family:var(--rashi);font-size:21px;color:var(--chair);margin:0 0 18px}
+.pasuk{margin:0 0 26px;font-weight:900;font-size:clamp(52px,7.2vw,108px);line-height:.98;letter-spacing:-.035em;color:var(--ink-l)}
+.pasuk span{display:block}
+.pasuk span:nth-child(2){padding-inline-start:.6em}
+.pasuk span:nth-child(3){padding-inline-start:1.2em;color:var(--chair)}
+.accroche{font-size:clamp(20px,1.8vw,22px);line-height:1.7;color:var(--soft-l);max-width:44ch;margin:0 0 30px}
+.accroche strong{color:var(--ink-l)}
+.hero .actions{gap:14px;margin:0}
+.dana{margin:18px 0 0;font-size:17px;color:var(--soft-l);opacity:.85}
+.hero-ph{max-width:460px;justify-self:start}
+.hero-ph img{aspect-ratio:4/5;object-fit:cover;height:auto}
+.js .pasuk span{animation:pose .9s var(--ease) both}
+.js .pasuk span:nth-child(2){animation-delay:.18s}.js .pasuk span:nth-child(3){animation-delay:.36s}
+.js .accroche,.js .hero .actions,.js .dana{animation:apparait .8s ease .7s both}
+.js .hero-ph img{animation:devoile 1.2s var(--ease) .2s both}
+@keyframes pose{from{opacity:0;transform:translateY(.3em)}to{opacity:1;transform:none}}
+@keyframes apparait{from{opacity:0}to{opacity:1}}
+
+/* ── chapitres : la lettre en contour se remplit d'or quand on y arrive ── */
+.chap{display:flex;align-items:center;gap:clamp(16px,2.4vw,32px);margin:0 0 clamp(18px,3vw,34px)}
+.chap-l{font-family:var(--serif);font-weight:900;font-size:clamp(120px,15vw,210px);line-height:.8;
+ color:transparent;-webkit-text-stroke:2px var(--chair);
+ background:linear-gradient(0deg,var(--chair) 50%,rgba(242,201,138,0) 50%);background-size:100% 200%;background-position:0 100%;
+ -webkit-background-clip:text;background-clip:text}
+@supports (animation-timeline:view()){.chap-l{background-position:0 0;animation:remplir linear both;animation-timeline:view();animation-range:entry 30% cover 45%}}
+@keyframes remplir{from{background-position:0 0}to{background-position:0 100%}}
+.chap-v{margin:0;font-family:var(--rashi);font-weight:600;font-size:clamp(24px,2.6vw,34px);color:var(--soft-l);max-width:none}
+
+/* ── pourquoi ── */
+.temps{margin-top:34px;gap:30px;max-width:760px}
+.temps::before{background:linear-gradient(var(--chair),rgba(242,201,138,.08))}
+.temps-i::before{background:var(--chair);box-shadow:0 0 0 5px rgba(242,201,138,.18)}
+.temps-i h3{font-size:clamp(23px,2.4vw,27px);color:var(--ink-l)}
+.temps-i p{color:var(--soft-l);font-size:19px}
+/* la citation, dans un cadre couleur chair (demande de Gg) ; les mots s'allument au fil de la lecture */
+.citation{margin:clamp(48px,6vw,80px) 0 0;max-width:900px;padding:clamp(26px,4vw,46px) clamp(26px,4.4vw,56px);
+ border:2px solid var(--chair);border-radius:32px;border-inline-start-width:2px;
+ font-family:var(--serif);font-weight:500;font-size:clamp(25px,3vw,38px);line-height:1.45;color:var(--ink-l);
+ box-shadow:0 0 0 8px rgba(242,201,138,.07)}
+.citation p{margin:0;max-width:none}
+.citation .m{color:var(--ink-l)}
+@supports (animation-timeline:view()){.citation .m{color:rgba(251,245,238,.38);animation:allume linear both;animation-timeline:view();animation-range:cover 12% cover 40%}}
+@keyframes allume{to{color:var(--ink-l)}}
+
+/* ── moment de prière ── */
+#moment .split{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,7vw,96px)}
+.nuit-ph{max-width:420px}
+.nuit-ph img{aspect-ratio:3/4;object-fit:cover;object-position:50% 40%}
+.poeme{font-weight:900;font-size:clamp(36px,4.6vw,62px);line-height:1.08;letter-spacing:-.025em;color:var(--ink-l);margin:0 0 26px}
+.poeme span{display:block}.poeme span+span{font-weight:500;color:var(--chair)}
+#moment p{color:var(--soft-l);font-size:20px;max-width:46ch}
+
+/* ── piliers : une table des matières ── */
+.kavanot{gap:0;margin-top:34px;border-top:1px solid var(--line-l);max-width:900px}
+.kav{background:transparent;border:0;border-bottom:1px solid var(--line-l);border-radius:0;position:relative}
+.kav::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:1px;background:var(--chair);transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease)}
+.kav.open::after,.kav:hover::after{transform:scaleX(1)}
+.kav.open{background:rgba(251,245,238,.04);box-shadow:none}
+.kav-btn{min-height:84px;padding:18px 6px;border-radius:0}
+.kav-t{flex:1;gap:2px}
+.kav-title{font-size:clamp(23px,2.4vw,28px);font-weight:700;color:var(--ink-l)}
+.kav-prev{font-size:18px;color:var(--soft-l)}
+.kav-plus{position:relative;width:24px;height:24px;flex:none}
+.kav-plus::before,.kav-plus::after{content:"";position:absolute;inset-inline-start:0;top:11px;width:24px;height:2px;background:var(--chair);transition:transform .35s var(--ease)}
+.kav-plus::after{transform:rotate(90deg)}
+.kav.open .kav-plus::after{transform:rotate(0)}
+.kav-body>p{padding:0 6px;font-size:19px;color:var(--soft-l);max-width:62ch}
+.kav.open .kav-body>p{padding-bottom:24px}
+
+/* ── moi ── */
+.about{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,7vw,96px)}
+.about figure{max-width:420px}
+.about img{aspect-ratio:3/4;object-fit:cover;border:0}
+#moi p{color:var(--soft-l)}
+#moi p strong{color:var(--ink-l)}
+.reseaux{list-style:none;display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 0;padding:0}
+.reseaux a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 18px;border:1px solid rgba(251,245,238,.45);border-radius:999px;color:var(--ink-l);text-decoration:none;font-size:17px}
+.reseaux a:hover{border-color:var(--chair);color:var(--chair)}
+
+/* ── jour : FAQ et inscription, encre foncée sur lumière ── */
+.s-jour h2{color:var(--ink-d)}
+#confiance .wrap{padding-bottom:clamp(36px,4vw,56px)}
+#inscription .wrap{padding-top:clamp(36px,4vw,56px)}
+.faq{max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;align-items:start;margin-top:10px}
+.faq details{border-bottom:1px solid var(--line-d)}
+.faq summary{font-weight:700;font-size:21px;color:var(--ink-d);padding:20px 0}
+.faq summary::after{color:var(--raisin)}
+.faq details p{color:var(--soft-d);font-size:18px}
+.inscr-wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(28px,5vw,64px);align-items:start}
+.inscr{max-width:640px}
+.champ{color:var(--ink-d);font-size:17px}
+.champ input:not([type=radio]),.champ textarea{background:#FFFDFB;border:1px solid #CDB9C9;border-radius:16px;color:var(--ink-d)}
+.champ input:focus,.champ textarea:focus{border-color:var(--raisin);outline:2px solid rgba(92,72,119,.25)}
+.inscr fieldset.champ{display:flex;flex-wrap:wrap;gap:8px}
+.inscr fieldset.champ legend{width:100%}
+.inscr .choix{position:relative;padding:8px 18px;border:1px solid #BDA8C0;border-radius:999px;background:#FFFDFB;min-height:44px;font-size:17px;color:var(--ink-d);transition:background .2s,border-color .2s}
+.inscr .choix input{position:absolute;opacity:0;width:1px;height:1px}
+.inscr .choix:has(input:checked){background:var(--chair);border-color:var(--chair-d);font-weight:700}
+.inscr .choix:has(input:focus-visible){outline:3px solid var(--raisin);outline-offset:2px}
+.inscr .choix-ligne{display:flex;flex-wrap:wrap;gap:8px}
+.err{color:#8E2A1E}.merci{color:var(--raisin)}
+.fiche{background:linear-gradient(180deg,var(--nuit2),var(--crep));color:var(--ink-l);border:0;border-radius:28px;padding:30px 28px}
+.fiche p{color:var(--soft-l)}.fiche .mini{color:var(--soft-l);margin:14px 0 0}
+
+/* pied : retour à la nuit */
+footer.pied{background:var(--nuit);border-top:0;color:var(--soft-l);padding:56px 24px 110px}
+.pied-logo{width:120px;height:auto;margin:0 auto 14px;display:block}
+.pied .reseaux{justify-content:center;margin:0 0 18px}
+.pied p{color:var(--soft-l)}
+
+/* WhatsApp flottant */
+.wa{background:#1f7a46}
+
+/* ── mobile : un écran, une idée ── */
+@media (max-width:860px){
+ body{font-size:18px}
+ .hero-in{grid-template-columns:1fr;min-height:0;padding-top:28px;gap:30px}
+ .hero-txt{order:0}.hero-ph{order:1;max-width:none;justify-self:stretch;margin:0 16px 0 0}
+ .hero-ph img{aspect-ratio:4/5}
+ .pasuk{font-size:clamp(44px,12.5vw,60px)}
+ .pasuk span:nth-child(2){padding-inline-start:.4em}.pasuk span:nth-child(3){padding-inline-start:.8em}
+ .hero .actions .btn{flex:1 1 auto}
+ .chap-l{font-size:clamp(96px,28vw,132px)}
+ .chap-v{font-size:24px}
+ #moment .split,.about,.inscr-wrap{grid-template-columns:1fr}
+ .nuit-ph,.about figure{max-width:none;margin-inline-end:16px}
+ .faq{grid-template-columns:1fr}
+ .citation{border-radius:26px}
+ .cadre::before{inset:12px -12px -12px 12px}
+ .r-lin{stroke-width:40}
+}
+@media (max-width:420px){.nav-cta span{display:none}.nav-cta{padding:6px 12px}}
+
+/* mouvement réduit : tout est là, immobile */
+@media (prefers-reduced-motion:reduce){
+ .js .pasuk span,.js .accroche,.js .hero .actions,.js .dana,.js .hero-ph img,.cadre img,.chap-l,.citation .m,.soleil,.progres{animation:none!important}
+ .chap-l{background-position:0 100%!important}
+ .citation .m{color:var(--ink-l)!important}
+ .cadre img{clip-path:none!important}
+ .cadre,.kav::after,.kav-plus::before,.kav-plus::after{transition:none}
+ .lueur{display:none}
+}
